@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101623">
+  <title>DMP · Спецвыпуски 7 и 8</title>
+  <meta name="description" content="Операция «Тихий час» и «Дипломат особого назначения». Сатира о жизни сервера 126.">
+  <meta property="og:title" content="DMP · Спецвыпуски 7 и 8">
+  <meta property="og:description" content="Операция «Тихий час» и «Дипломат особого назначения». В обоих выпусках есть сцена после титров.">
+  <meta property="og:image" content="https://antonschtrading-prog.github.io/dmp-2d-pilot-ne-zhmi-ranshe/special/cover.jpg">
+  <meta property="og:url" content="https://antonschtrading-prog.github.io/dmp-2d-pilot-ne-zhmi-ranshe/special/">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;color:#fff4db;background:#101623;font:16px/1.26 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:12px 10px max(14px,env(safe-area-inset-bottom))}
+    h1{margin:0;font-size:1.04rem;letter-spacing:.04em}
+    b{color:#ffca66;margin-right:.5em}
+    nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,440px)}
+    a{color:inherit;text-underline-offset:4px}
+    nav a{border:1px solid #48536a;background:#1a2539;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;font-size:clamp(.81rem,3.8vw,.94rem);font-weight:680;text-decoration:none}
+    span{display:flex;justify-content:space-between;font-size:.74rem;letter-spacing:.04em;margin-bottom:4px;color:#c6d3e6}
+    nav a[aria-current]{background:#ffca66;border-color:#ffca66;color:#131927}
+    [aria-current] span{color:#473218}
+    a:focus-visible,video:focus-visible{outline:3px solid white;outline-offset:3px}
+    video{display:block;width:min(100%,45vh,540px);width:min(100%,calc((100svh - 212px)*.5625),540px);min-width:min(100%,180px);aspect-ratio:9/16;background:#0b0f18;box-shadow:0 10px 24px #0005;border-radius:12px}
+    video:fullscreen{width:100%;height:100%;border-radius:0;object-fit:contain}
+    footer{text-align:center;color:#e3ddcf;font-size:.85rem}
+    footer a{display:inline-block;padding:8px 6px 2px;color:#ffce77}
+    @media(orientation:landscape) and (max-height:550px){
+      main{display:grid;grid-template-columns:55svh minmax(220px,310px);grid-template-rows:1fr auto 1fr;padding:0 8px;justify-items:center}
+      video{grid-column:1;grid-row:1/4;min-width:0;width:100%}h1{align-self:end}nav{grid-template-columns:1fr}footer{align-self:start}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1><b>DMP</b>Спецвыпуски</h1>
+    <nav aria-label="Выбери выпуск">
+      <a href="../7/DMP-07.mp4" data-poster="../7/cover.jpg" data-number="7"><span>Выпуск 7 <time datetime="PT4M1S">4:01</time></span>Операция<br>«Тихий час»</a>
+      <a href="DMP-08.mp4" data-poster="cover.jpg" data-number="8" aria-current="true"><span>Выпуск 8 <time datetime="PT3M54S">3:54</time></span>Дипломат особого назначения</a>
+    </nav>
+    <video controls playsinline preload="none" poster="cover.jpg" src="DMP-08.mp4" aria-label="DMP. Спецвыпуск 8"></video>
+    <footer>После титров есть ещё одна сцена<br>
+      <a href="DMP-08.mp4" download>Скачать выпуск 8 в Full HD</a>
+    </footer>
+  </main>
+  <script>
+    const player = document.querySelector('video');
+    const download = document.querySelector('[download]');
+    const choices = document.querySelectorAll('nav a');
+    for (const choice of choices) {
+      choice.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (choice.hasAttribute('aria-current')) return;
+        player.pause();
+        for (const item of choices) item.removeAttribute('aria-current');
+        choice.setAttribute('aria-current','true');
+        const number = choice.dataset.number;
+        player.setAttribute('aria-label','DMP. Спецвыпуск '+number);
+        player.poster = choice.dataset.poster;
+        player.src = choice.href;
+        player.load();
+        download.href = choice.href;
+        download.textContent = 'Скачать выпуск '+number+' в Full HD';
+      });
+    }
+  </script>
+</body>
+</html>
