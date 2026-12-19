@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1420">
+<title>DMP 07 · Operation Naptime | 작전명 낮잠 시간</title>
+<meta property="og:title" content="DMP 07 · Operation Naptime | 작전명 낮잠 시간">
+<meta property="og:description" content="Server 126 · Watch in English or Korean · 영어 또는 한국어로 시청하세요">
+<meta property="og:type" content="video.episode">
+<meta property="og:image" content="https://antonschtrading-prog.github.io/dmp-2d-pilot-ne-zhmi-ranshe/watch/DMP-07-EN-cover.jpg">
+<meta property="og:url" content="https://antonschtrading-prog.github.io/dmp-2d-pilot-ne-zhmi-ranshe/watch/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e1420;color:#ffefce;font:16px/1.35 system-ui,-apple-system,sans-serif}
+main{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:12px 12px max(14px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 35%,#263d55,transparent 71%)}
+nav{display:flex;width:min(100%,400px);background:#090f1a;border-radius:16px;padding:4px;gap:4px;border:1px solid #ffffff25}
+a{color:#f9f6ec;text-align:center;flex:1;padding:12px 0;border-radius:12px;font-weight:750;text-decoration:none}
+a[aria-pressed=true]{color:#131821;background:#ffd06d;box-shadow:inset 0 -3px #ef9c40}
+a:focus-visible,video:focus-visible{outline:3px solid #69e7ff;outline-offset:3px}
+video{display:block;width:min(100%,46vh,580px);width:min(100%,calc((100svh - 136px)*.5625),580px);min-width:min(100%,230px);aspect-ratio:9/16;background:#06080c;border-radius:14px;box-shadow:0 12px 36px #0005}
+video:fullscreen{width:100%;height:100%;border-radius:0;object-fit:contain}
+p{margin:0;text-align:center;font-size:.92rem;color:#ffe1a3}
+@media(orientation:landscape) and (max-height:560px){main{display:grid;grid-template-columns:56.25svh minmax(180px,300px);grid-template-rows:1fr 1fr;padding:0 10px}video{grid-column:1;grid-row:1/3;min-width:0;width:100%}nav{align-self:end}p{align-self:start}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Audio and subtitles / 음성 및 자막">
+<a href="DMP-07-EN.mp4" lang="en" role="button" aria-pressed="true">English</a>
+<a href="DMP-07-KO.mp4" lang="ko" role="button" aria-pressed="false">한국어</a>
+</nav>
+<video controls playsinline preload="none" poster="DMP-07-EN-cover.jpg" src="DMP-07-EN.mp4" aria-label="Operation Naptime"></video>
+<p aria-live="polite">Stick around after the credits!</p>
+</main>
+<script>
+const video=document.querySelector('video'), buttons=[...document.querySelectorAll('nav a')], note=document.querySelector('p');
+const cues=[[0, 2.48, 6.739, 9.104, 10.374, 13.274, 14.252, 16.056, 16.771, 18.386, 20.809, 21.724, 23.258, 27.978, 32.313, 34.497, 37.257, 39.223, 44.638, 46.659, 48.464, 50.485, 53.115, 55.94, 57.063, 59.004, 63.288, 65.364, 67.683, 71.088, 74.338, 76.758, 78.185, 80.045, 84.1, 85.959, 87.249, 88.679, 90.684, 96.294, 99.274, 100.114, 102.619, 104.469, 109.609, 113.217, 119.877, 121.927, 123.232, 128.882, 130.902, 136.747, 142.574, 145.855, 149.658, 152.946, 157.815, 159.922, 163.622, 166.665, 169.125, 171.63, 176.555, 177.845, 186.855, 189.535, 190.46, 193.63, 195.001, 197.326, 198.864, 201.329, 202.595, 207.18, 209.22, 211.86, 217.0], [0, 2.48, 6.348, 7.858, 9.15, 12.595, 13.628, 15.433, 16.212, 17.862, 20.845, 21.83, 23.547, 29.592, 34.347, 36.864, 40.724, 43.4, 49.52, 51.161, 53.656, 55.654, 58.519, 61.714, 62.994, 65.194, 70.179, 72.207, 73.947, 78.121, 82.246, 84.666, 86.231, 87.651, 91.776, 93.579, 95.149, 96.512, 98.677, 104.657, 107.777, 109.012, 111.737, 113.587, 119.517, 122.977, 129.702, 131.907, 133.732, 139.497, 142.182, 149.212, 155.628, 159.163, 162.339, 165.378, 170.141, 171.924, 175.614, 179.579, 182.714, 185.994, 190.244, 191.494, 201.054, 203.689, 204.944, 208.164, 209.088, 211.868, 213.966, 216.506, 218.023, 223.313, 225.673, 228.298, 233.417]];
+let current=0;
+function selectLanguage(next){
+ if(next===current) return;
+ const t=video.currentTime, old=cues[current], dest=cues[next];
+ let i=old.findIndex(x=>x>t);
+ const seek=i>0?dest[i-1]+(t-old[i-1])*(dest[i]-dest[i-1])/(old[i]-old[i-1]):0;
+ const resume=!video.paused;
+ video.pause();
+ current=next;
+ document.documentElement.lang=buttons[next].lang;
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===next?'true':'false'));
+ note.textContent=next?'엔딩 크레딧 뒤에 쿠키 영상이 있어요!':'Stick around after the credits!';
+ video.setAttribute('aria-label',next?'작전명 낮잠 시간':'Operation Naptime');
+ video.poster=buttons[next].href.replace('.mp4','-cover.jpg');
+ video.onloadedmetadata=()=>{if(seek>0)video.currentTime=seek};
+ video.preload=seek>0?'metadata':'none';
+ video.src=buttons[next].href;
+ video.load();
+ if(resume) video.play().catch(()=>{});
+}
+buttons.forEach((b,i)=>{
+ b.onclick=e=>{e.preventDefault();selectLanguage(i)};
+ b.onkeydown=e=>{if(e.key===' '){e.preventDefault();selectLanguage(i)}};
+});
+if(/^ko/i.test(navigator.language)) selectLanguage(1);
+</script>
+</body>
+</html>
